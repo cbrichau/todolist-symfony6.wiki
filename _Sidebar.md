@@ -1,3 +1,4 @@
+- [Table des matières](Home)
 - Initialisation
    - [Création de l'environnement Docker](Création-de-l'environnement-Docker)
    - [Création du projet Symfony](Création-du-projet-Symfony)
