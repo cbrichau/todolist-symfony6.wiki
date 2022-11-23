@@ -12,3 +12,5 @@
    - `composer require doctrine twig api`
    - `composer require --dev maker ormfixtures fakerphp/faker symfony/test-pack phpstan/phpstan`
 
+7. Création de la base de données test avec `symfony console doctrine:database:create --env=test`.
+
