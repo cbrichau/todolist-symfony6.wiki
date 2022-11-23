@@ -1,11 +1,11 @@
 # Table des matières
 
-## Création du projet
+## Initialisation
 
 - [Création de l'environnement Docker](Création-de-l'environnement-Docker)
 - [Création du projet Symfony](Création-du-projet-Symfony)
 - [Création du repository GitHub](Création-du-repository-GitHub)
 
-## Utilisation du projet
+## Utilisation
 
 - [Installation locale](Installation-locale)
