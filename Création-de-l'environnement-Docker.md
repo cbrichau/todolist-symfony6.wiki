@@ -48,6 +48,19 @@ services:
       - '4306:3306'
     volumes:
       - ./mysql:/var/lib/mysql
+
+  # Gestion de base de données phpMyAdmin
+  phpmyadmin:
+    container_name: phpmyadmin
+    image: phpmyadmin
+    ports:
+      - 8081:80
+    environment:
+      PMA_HOST: database
+      PMA_PORT: 3306
+      PMA_USER: symfony
+      PMA_PASSWORD: symfony
+    restart: always
 ```
 
 4. Création du default.conf de NGINX indiqué dans docker-compose.yml avec `mkdir nginx` puis `touch nginx/default.conf`, fichier ensuite complété ainsi : 
