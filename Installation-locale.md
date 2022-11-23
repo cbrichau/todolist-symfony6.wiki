@@ -1,4 +1,4 @@
-Prérequis : disposer de Docker et D
+Prérequis : disposer de [Docker](https://docs.docker.com/desktop/install/windows-install/) et [Docker Desktop](https://docs.docker.com/desktop/install/windows-install/).
 
 1. Ouvrir un terminal.
 
