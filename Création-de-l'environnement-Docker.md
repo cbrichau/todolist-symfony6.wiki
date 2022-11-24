@@ -30,7 +30,7 @@ services:
     ports:
       - '9000:9000'
     volumes:
-      - ./app:/var/www/symfony_docker
+      - ./app:/var/www/symfony_docker:cached
     depends_on:
       - database
 
@@ -68,11 +68,21 @@ services:
 ```
 server {
   listen 80;
-  index index.php;
   server_name localhost;
+
+	# ----------------
+	# Files' location
+	# ----------------
+
   root /var/www/symfony_docker/public;
+  index index.php;
+
   error_log /var/log/nginx/project_error.log;
   access_log /var/log/nginx/project_access.log;
+
+	# ------------
+	# URL mapping
+	# ------------
 
   location / {
     try_files $uri /index.php$is_args$args;
@@ -81,8 +91,8 @@ server {
   location ~ ^/index\\.php(/|$) {
     fastcgi_pass php:9000;
     fastcgi_split_path_info ^(.+\\.php)(/.*)$;
-    include fastcgi_params;
 
+    include fastcgi_params;
     fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
     fastcgi_param DOCUMENT_ROOT $realpath_root;
 
@@ -93,6 +103,7 @@ server {
     internal;
   }
 
+  # Return 404 for all other php files not matching the front controller
   location ~ \\.php$ {
     return 404;
   }
@@ -102,13 +113,13 @@ server {
 5. Création du context de PHP indiqué dans docker-compose.yml avec `mkdir php` puis `touch php/Dockerfile`, fichier ensuite complété ainsi : 
 
 ```
-FROM php:8.0-fpm
+FROM php:8.1.0-fpm
 
 RUN apt update \
 	&& apt install -y zlib1g-dev g++ git libicu-dev zip libzip-dev zip \
 	&& docker-php-ext-install intl opcache pdo pdo_mysql \
 	&& pecl install apcu \
-	&& docker-php-ext-enable apcu \
+	&& docker-php-ext-enable apcu opcache \
 	&& docker-php-ext-configure zip \
 	&& docker-php-ext-install zip
 
@@ -118,4 +129,7 @@ RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local
 
 RUN curl -sS https://get.symfony.com/cli/installer | bash
 RUN mv /root/.symfony5/bin/symfony /usr/local/bin/symfony
+
+RUN echo 'max_execution_time = 300' >> /usr/local/etc/php/conf.d/docker-php-maxexectime.ini;
+RUN echo 'memory_limit = 256M' >> /usr/local/etc/php/conf.d/docker-php-memlimit.ini;
 ```
