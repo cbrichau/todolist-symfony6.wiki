@@ -70,9 +70,9 @@ server {
   listen 80;
   server_name localhost;
 
-	# ----------------
-	# Files' location
-	# ----------------
+  # ----------------
+  # Files' location
+  # ----------------
 
   root /var/www/symfony_docker/public;
   index index.php;
@@ -80,9 +80,9 @@ server {
   error_log /var/log/nginx/project_error.log;
   access_log /var/log/nginx/project_access.log;
 
-	# ------------
-	# URL mapping
-	# ------------
+  # ------------
+  # URL mapping
+  # ------------
 
   location / {
     try_files $uri /index.php$is_args$args;
