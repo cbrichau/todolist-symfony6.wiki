@@ -10,8 +10,8 @@ version: '3.8'
 services:
 
   # Serveur NGINX
-  nginx:
-    container_name: nginx
+  nginx-service:
+    container_name: nginx-container
     image: nginx:stable-alpine
     ports:
       - '8080:80'
@@ -19,44 +19,44 @@ services:
       - ./app:/var/www/symfony_docker
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
     depends_on:
-      - php
-      - database
+      - php-service
+      - database-service
 
   # Langage PHP 8
-  php:
-    container_name: php
+  php-service:
+    container_name: php-container
     build:
       context: ./php
+      dockerfile: Dockerfile
     ports:
       - '9000:9000'
     volumes:
       - ./app:/var/www/symfony_docker:cached
+      - ./php/php.ini:/usr/local/etc/php/conf.d/php.ini
     depends_on:
-      - database
+      - database-service
 
   # Base de données MySQL 8
-  database:
-    container_name: database
+  database-service:
+    container_name: database-container
     image: mysql:8.0
     command: --default-authentication-plugin=mysql_native_password
     environment:
       MYSQL_ROOT_PASSWORD: secret
       MYSQL_DATABASE: symfony_docker
-      MYSQL_USER: symfony
-      MYSQL_PASSWORD: symfony
     ports:
       - '4306:3306'
     volumes:
       - ./mysql:/var/lib/mysql
 
   # Gestion de base de données phpMyAdmin
-  phpmyadmin:
-    container_name: phpmyadmin
+  phpmyadmin-service:
+    container_name: phpmyadmin-container
     image: phpmyadmin
     ports:
       - 8081:80
     environment:
-      PMA_HOST: database
+      PMA_HOST: database-container
       PMA_PORT: 3306
       PMA_USER: root
       PMA_PASSWORD: secret
@@ -89,7 +89,7 @@ server {
   }
 
   location ~ ^/index\\.php(/|$) {
-    fastcgi_pass php:9000;
+    fastcgi_pass php-service:9000;
     fastcgi_split_path_info ^(.+\\.php)(/.*)$;
 
     include fastcgi_params;
@@ -101,6 +101,10 @@ server {
     fastcgi_busy_buffers_size 256k;
 
     internal;
+
+    fastcgi_connect_timeout 600s;
+    fastcgi_send_timeout 600;
+    fastcgi_read_timeout 600;
   }
 
   # Return 404 for all other php files not matching the front controller
@@ -115,15 +119,8 @@ server {
 ```
 FROM php:8.1.0-fpm
 
-RUN apt update \
-	&& apt install -y zlib1g-dev g++ git libicu-dev zip libzip-dev zip \
-	&& docker-php-ext-install intl opcache pdo pdo_mysql \
-	&& pecl install apcu \
-	&& docker-php-ext-enable apcu opcache \
-	&& docker-php-ext-configure zip \
-	&& docker-php-ext-install zip
-
-WORKDIR /var/www/symfony_docker
+RUN apt-get update \
+	&& apt-get install -y zlib1g-dev g++ git libicu-dev zip libzip-dev zip
 
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 
@@ -132,4 +129,11 @@ RUN mv /root/.symfony5/bin/symfony /usr/local/bin/symfony
 
 RUN echo 'max_execution_time = 300' >> /usr/local/etc/php/conf.d/docker-php-maxexectime.ini;
 RUN echo 'memory_limit = 256M' >> /usr/local/etc/php/conf.d/docker-php-memlimit.ini;
+
+RUN pecl install apcu \
+	&& docker-php-ext-install intl opcache pdo pdo_mysql zip \
+	&& docker-php-ext-enable apcu opcache \
+	&& docker-php-ext-configure zip
+
+WORKDIR /var/www/symfony_docker
 ```
