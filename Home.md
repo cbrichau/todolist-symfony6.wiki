@@ -15,4 +15,5 @@
 3. Test Driven Design (TDD):
    - Création de Unit Tests sur les entités à l'aide de `symfony console make:test`, puis implémentation de la [Validation](https://symfony.com/doc/current/validation.html). Nouvelle dépendance : `composer require symfony/validator`.
    - Création d'un premier Application Test et de son endpoint. Nouvelle dépendances : `composer require --dev symfony/browser-kit symfony/http-client`.
-   - xx
+   - Création d'une commande pour renouveler les fixtures facilement (en garantissant de générer toujours les mêmes IDs, ce qui permet de les harcoder dans les tests).
+   - Création des Application Tests et endpoints restants.
