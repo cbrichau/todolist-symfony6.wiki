@@ -14,4 +14,6 @@
 
 7. Créer et remplir la base de données avec `symfony console app:reload-fixtures` et `symfony console app:reload-fixtures --env=test`.
 
-8. Ouvrir l'API sur http://localhost:8080/api/docs.
+8. Accéder à l'API sur http://localhost:8080/api/docs (login = email@email.com ; mdp = password).
+
+9. Accéder à la base de données sur http://localhost:8081/.
