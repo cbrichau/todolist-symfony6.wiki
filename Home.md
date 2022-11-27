@@ -22,6 +22,7 @@
       - Créer un nouvel élément : `symfony console make:ELEMENT` où ELEMENT = `entity`, `migration`, `test`, `command`...
       - Vérifier s'il y a des migrations pending : `symfony console d:m:status` et `symfony console d:m:status --env=test`
       - Exécuter les migrations pending : `symfony console d:m:migrate` et `symfony console d:m:migrate --env=test`
+      - Analyser le code : `bash staticAnalysis.sh`
 
 ## Archives
 
@@ -30,4 +31,3 @@
 - [Création de l'environnement Docker](Création-de-l'environnement-Docker)
 - [Création du projet Symfony](Création-du-projet-Symfony)
 - [Création du repository GitHub](Création-du-repository-GitHub)
-
