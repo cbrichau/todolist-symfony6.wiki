@@ -2,7 +2,7 @@
 
 2. Lancement des containers avec `docker-compose up -d --build`.
 
-3. Entrée dans le container PHP avec `docker-compose exec php bash`.
+3. Entrée dans le container PHP avec `docker-compose exec php-service bash`.
 
 4. Initialisation d'un nouveau projet Symfony avec `symfony new .`.
 
