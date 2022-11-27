@@ -17,3 +17,14 @@
 - [Création de l'environnement Docker](Création-de-l'environnement-Docker)
 - [Création du projet Symfony](Création-du-projet-Symfony)
 - [Création du repository GitHub](Création-du-repository-GitHub)
+
+## Commandes utiles
+
+- Créer les containers : `docker-compose up -d --build`
+- Entrer dans le container PHP : `docker-compose exec php-service bash`
+- _Dans le container PHP :_
+   - Charger les fixtures : `symfony console app:reload-fixtures` et `symfony console app:reload-fixtures --env=test`
+   - Créer un nouvel élément : `symfony console make:ELEMENT` où ELEMENT = `entity`, `migration`, `test`, `command`...
+   - Vérifier s'il y a des migrations pending : `symfony console d:m:status` et `symfony console d:m:status --env=test`
+   - Exécuter les migrations pending : `symfony console d:m:migrate` et `symfony console d:m:migrate --env=test`
+
