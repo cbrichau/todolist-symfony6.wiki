@@ -1,5 +1,10 @@
 **Prérequis : [Installation locale](Installation-locale).**
 
+Table des matières : 
+- [Utilisation sur /api/docs](#utilisation-sur--api-docs)
+- [Utilisation par requête HTTP](#utilisation-par-requ-te-http)
+- [Bon à savoir](#bon---savoir)
+
 # Utilisation sur /api/docs
 
 - Ouvrir http://localhost:8080/api/docs.
@@ -26,3 +31,4 @@
 
 ![image](https://user-images.githubusercontent.com/47520641/204283339-1239cb1b-0128-4d05-be57-d3cf7475c6c0.png)
 
+# Bon à savoir
