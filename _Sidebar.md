@@ -1,6 +1,6 @@
 - [Table des matières](Home)
-- [Contexte](wiki#contexte)
-- [Développer le projet](Home#développer-le-projet)
+- [Contexte](https://github.com/cbrichau/todolist-symfony6/wiki#contexte)
+- [Développer le projet](https://github.com/cbrichau/todolist-symfony6/wiki#développer-le-projet)
    - [Installation locale](Installation-locale)
    - [Utiliser l'API](Utiliser-l'API)
 - Archives
