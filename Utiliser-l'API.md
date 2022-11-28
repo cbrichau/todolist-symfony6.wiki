@@ -1,9 +1,9 @@
 **Prérequis : [Installation locale](Installation-locale).**
 
 Table des matières : 
-- [Utilisation sur /api/docs](#utilisation-sur--api-docs)
-- [Utilisation par requête HTTP](#utilisation-par-requ-te-http)
-- [Bon à savoir](#bon---savoir)
+- [Utilisation sur /api/docs](#utilisation-sur-apidocs)
+- [Utilisation par requête HTTP](#utilisation-par-requête-http)
+- [Bon à savoir](#bon-à-savoir)
 
 # Utilisation sur /api/docs
 
@@ -32,3 +32,7 @@ Table des matières :
 ![image](https://user-images.githubusercontent.com/47520641/204283339-1239cb1b-0128-4d05-be57-d3cf7475c6c0.png)
 
 # Bon à savoir
+
+Dans un payload, pour faire référence à un élément existant à lier et/ou modifier, il faut utiliser son uri. Exemple : 
+
+![image](https://user-images.githubusercontent.com/47520641/204284795-99e49138-863b-40de-91e5-3d823c9f2d2c.png)
